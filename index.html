@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>ZEN PLUS WEB</title>
+<style>
+:root{--bg:#071426;--panel:#102744;--panel2:#17385e;--gold:#f5c45c;--text:#f4f7fb;--muted:#b8c7d9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1b4770 0,#071426 60%);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+main{width:min(900px,94%);margin:0 auto;padding:28px 12px 40px}
+header{text-align:center;padding:22px 10px}
+.logo{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:1px;color:var(--gold)}
+.sub{color:var(--muted);font-size:17px;margin-top:8px}
+.panel{background:rgba(16,39,68,.94);border:1px solid #31577c;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #0005}
+h2{font-size:22px;margin:0 0 15px;color:var(--gold)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:210px;padding:16px;border-radius:12px;border:2px solid #6483a4;background:#f8fbff;color:#102033;font-size:18px;outline:none}
+button,a.tile{font:700 18px Arial,Tahoma,sans-serif;border:2px solid transparent;border-radius:12px;padding:15px 20px;cursor:pointer;text-decoration:none}
+button{background:var(--gold);color:#182538}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+a.tile{display:flex;min-height:88px;align-items:center;justify-content:center;text-align:center;background:var(--panel2);color:var(--text);border-color:#42678c}
+a.tile small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:6px}
+:focus{outline:4px solid #fff!important;outline-offset:3px}
+.hint{color:var(--muted);line-height:1.7;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:520px){form{flex-direction:column}button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">ZEN PLUS WEB</div>
+  <div class="sub">بوابتك لفتح المواقع باستعمال الريموت كنترول</div>
+</header>
+
+<section class="panel">
+  <h2>فتح أي موقع</h2>
+  <form id="goForm">
+    <input id="siteUrl" type="text" inputmode="url" autocomplete="url"
+      placeholder="دخل رابط الموقع، مثال: https://www.google.com" aria-label="رابط الموقع" autofocus>
+    <button type="submit">دخول ▶</button>
+  </form>
+  <p class="hint">كتب الرابط كامل مع https:// أو http:// ثم اختار «دخول». للرجوع استعمل زر BACK فالريموت.</p>
+</section>
+
+<section class="panel">
+  <h2>مواقع سريعة</h2>
+  <div class="grid">
+    <a class="tile" href="https://www.google.com/">Google</a>
+    <a class="tile" href="https://www.youtube.com/">YouTube</a>
+    <a class="tile" href="https://www.bbc.com/arabic">BBC عربي</a>
+    <a class="tile" href="https://www.aljazeera.net/">الجزيرة</a>
+    <a class="tile" href="https://www.france24.com/ar/">France 24 عربي</a>
+    <a class="tile" href="https://www.wikipedia.org/">Wikipedia</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>ملاحظة مهمة</h2>
+  <p class="hint">هاد الملف واجهة لفتح المواقع، ماشي متصفح مستقل وما كيضيفش متصفح جديد للرسيفر. بعض المواقع أو مشغلات الفيديو ممكن ما يخدموش بسبب قدم Navigator أو منع الموقع للعرض على أجهزة معينة. ما تدخلش كلمات السر أو معلومات شخصية فمواقع ما كتعرفهاش.</p>
+</section>
+<footer>ZEN PLUS WEB • نسخة تجريبية خفيفة</footer>
+</main>
+<script>
+(function(){
+  var form=document.getElementById('goForm');
+  var field=document.getElementById('siteUrl');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var value=field.value.trim();
+    if(!value){field.focus();return;}
+    if(!/^https?:\/\//i.test(value)) value='https://'+value;
+    try{
+      var parsed=new URL(value);
+      if(parsed.protocol!=='http:' && parsed.protocol!=='https:') throw new Error('protocol');
+      window.location.href=parsed.href;
+    }catch(err){
+      alert('الرابط غير صحيح. تأكد من كتابته ثم حاول مرة أخرى.');
+      field.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
